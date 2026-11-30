@@ -26,7 +26,7 @@ type OpenAIEmbedder struct {
 // CODESEARCH_EMBED_URL and CODESEARCH_EMBED_API_KEY) and constructs an embedder.
 // Returns nil, nil when CODESEARCH_EMBED_MODEL is unset — callers should treat
 // nil as "no embedder configured".
-func NewEmbedder() (*OpenAIEmbedder, error) {
+func NewEmbedder() (Embedder, error) {
 	model := os.Getenv("CODESEARCH_EMBED_MODEL")
 	if model == "" {
 		return nil, nil
